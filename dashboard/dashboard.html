@@ -1,0 +1,201 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Task 4 - Password Cracking Dashboard</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Arial, sans-serif; background:#ffffff; color:#1a1d27; margin:0; padding:32px; }
+  .page { max-width:1000px; margin:0 auto; }
+  h1 { margin-bottom:4px; }
+  h2 { margin-top:0; }
+  .subtitle { color:#6b7280; margin-bottom:28px; }
+  .metrics { display:flex; gap:16px; margin:0 auto 36px auto; flex-wrap:wrap; justify-content:center; }
+  .metric { background:#f4f5f7; border:1px solid #e5e7eb; border-radius:10px; padding:18px 28px; min-width:160px; text-align:center; }
+  .metric .value { font-size:28px; font-weight:700; color:#1a1d27; }
+  .metric .label { color:#6b7280; font-size:13px; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; margin-bottom:16px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #e5e7eb; }
+  th { color:#6b7280; font-size:13px; text-transform:uppercase; letter-spacing:0.03em; }
+  .cracked { color:#16a34a; font-weight:700; }
+  .not-cracked { color:#dc2626; font-weight:700; }
+  .section { margin-top:40px; }
+  .notes { background:#f4f5f7; border:1px solid #e5e7eb; border-radius:10px; padding:20px 24px; line-height:1.7; }
+  .notes ul { margin:0; padding-left:20px; }
+  .chart-container { display:flex; align-items:flex-end; justify-content:center; gap:28px; height:280px; padding:20px 10px 0 10px; }
+  .chart-col { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; width:60px; }
+  .chart-value { font-size:13px; font-weight:600; color:#1a1d27; margin-bottom:6px; }
+  .chart-bar-track { width:40px; height:220px; display:flex; align-items:flex-end; background:#f4f5f7; border-radius:6px 6px 0 0; overflow:hidden; }
+  .chart-bar-fill { width:100%; border-radius:6px 6px 0 0; }
+  .chart-label { margin-top:10px; font-weight:600; font-size:13px; color:#1a1d27; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Task 4: Cryptographic Defence Analysis</h1>
+  <div class="subtitle">Self-built staged cracking agent, cross-verified with Hashcat and John the Ripper,
+  against Metasploitable2's real /etc/shadow MD5-crypt hashes.</div>
+
+  <div class="metrics">
+    <div class="metric"><div class="value">7</div><div class="label">Accounts tested</div></div>
+    <div class="metric"><div class="value">6</div><div class="label">Accounts cracked</div></div>
+    <div class="metric"><div class="value">85.7%</div><div class="label">Success rate</div></div>
+    <div class="metric"><div class="value">55,902,659</div><div class="label">Total attempts</div></div>
+  </div>
+
+  <div class="section">
+    <h2>Per-account results</h2>
+    <table>
+      <tr><th>Username</th><th>Status</th><th>Password</th><th>Attempts</th><th>Time</th></tr>
+      
+        <tr>
+            <td>root</td>
+            <td class="not-cracked">NOT CRACKED</td>
+            <td>-</td>
+            <td>14,344,395</td>
+            <td>6498.3953s</td>
+        </tr>
+        <tr>
+            <td>sys</td>
+            <td class="cracked">CRACKED</td>
+            <td>batman</td>
+            <td>5,218,796</td>
+            <td>1888.9206s</td>
+        </tr>
+        <tr>
+            <td>klog</td>
+            <td class="cracked">CRACKED</td>
+            <td>123456789</td>
+            <td>3,943,259</td>
+            <td>2199.0108s</td>
+        </tr>
+        <tr>
+            <td>msfadmin</td>
+            <td class="cracked">CRACKED</td>
+            <td>msfadmin</td>
+            <td>3,881,110</td>
+            <td>1562.1027s</td>
+        </tr>
+        <tr>
+            <td>postgres</td>
+            <td class="cracked">CRACKED</td>
+            <td>postgres</td>
+            <td>8,717,571</td>
+            <td>3141.317s</td>
+        </tr>
+        <tr>
+            <td>user</td>
+            <td class="cracked">CRACKED</td>
+            <td>user</td>
+            <td>13,533,828</td>
+            <td>4995.4549s</td>
+        </tr>
+        <tr>
+            <td>service</td>
+            <td class="cracked">CRACKED</td>
+            <td>service</td>
+            <td>6,263,700</td>
+            <td>16207.9182s</td>
+        </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Attempts required per account</h2>
+    <div class="chart-container">
+      
+        <div class="chart-col">
+            <div class="chart-value">14,344,395</div>
+            <div class="chart-bar-track">
+                <div class="chart-bar-fill" style="height:100%; background:#dc2626;"></div>
+            </div>
+            <div class="chart-label">root</div>
+        </div>
+        <div class="chart-col">
+            <div class="chart-value">13,533,828</div>
+            <div class="chart-bar-track">
+                <div class="chart-bar-fill" style="height:94%; background:#16a34a;"></div>
+            </div>
+            <div class="chart-label">user</div>
+        </div>
+        <div class="chart-col">
+            <div class="chart-value">8,717,571</div>
+            <div class="chart-bar-track">
+                <div class="chart-bar-fill" style="height:60%; background:#16a34a;"></div>
+            </div>
+            <div class="chart-label">postgres</div>
+        </div>
+        <div class="chart-col">
+            <div class="chart-value">6,263,700</div>
+            <div class="chart-bar-track">
+                <div class="chart-bar-fill" style="height:43%; background:#16a34a;"></div>
+            </div>
+            <div class="chart-label">service</div>
+        </div>
+        <div class="chart-col">
+            <div class="chart-value">5,218,796</div>
+            <div class="chart-bar-track">
+                <div class="chart-bar-fill" style="height:36%; background:#16a34a;"></div>
+            </div>
+            <div class="chart-label">sys</div>
+        </div>
+        <div class="chart-col">
+            <div class="chart-value">3,943,259</div>
+            <div class="chart-bar-track">
+                <div class="chart-bar-fill" style="height:27%; background:#16a34a;"></div>
+            </div>
+            <div class="chart-label">klog</div>
+        </div>
+        <div class="chart-col">
+            <div class="chart-value">3,881,110</div>
+            <div class="chart-bar-track">
+                <div class="chart-bar-fill" style="height:27%; background:#16a34a;"></div>
+            </div>
+            <div class="chart-label">msfadmin</div>
+        </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Cracked accounts: weakness evidence</h2>
+    <table>
+      <tr><th>Username</th><th>Password</th><th>Attempts</th></tr>
+      <tr><td>sys</td><td>batman</td><td>5,218,796</td></tr><tr><td>klog</td><td>123456789</td><td>3,943,259</td></tr><tr><td>msfadmin</td><td>msfadmin</td><td>3,881,110</td></tr><tr><td>postgres</td><td>postgres</td><td>8,717,571</td></tr><tr><td>user</td><td>user</td><td>13,533,828</td></tr><tr><td>service</td><td>service</td><td>6,263,700</td></tr>
+    </table>
+  </div>
+  
+  <div class="section">
+    <h2>Cross-tool verification</h2>
+    <table>
+      <tr><th>Username</th><th>Agent</th><th>Hashcat</th><th>John</th><th>Result</th></tr>
+      <tr><td>klog</td><td>123456789</td>
+            <td>123456789</td><td>123456789</td>
+            <td class="cracked">Confirmed by all 3 tools</td></tr><tr><td>user</td><td>user</td>
+            <td>user</td><td>user</td>
+            <td class="cracked">Confirmed by all 3 tools</td></tr><tr><td>msfadmin</td><td>msfadmin</td>
+            <td>msfadmin</td><td>msfadmin</td>
+            <td class="cracked">Confirmed by all 3 tools</td></tr><tr><td>postgres</td><td>postgres</td>
+            <td>postgres</td><td>postgres</td>
+            <td class="cracked">Confirmed by all 3 tools</td></tr><tr><td>sys</td><td>batman</td>
+            <td>batman</td><td>batman</td>
+            <td class="cracked">Confirmed by all 3 tools</td></tr><tr><td>service</td><td>service</td>
+            <td>service</td><td>service</td>
+            <td class="cracked">Confirmed by all 3 tools</td></tr>
+    </table>
+  </div>
+
+  <div class="section notes">
+    <h2>Defensive Interpretation</h2>
+    <ul>
+      <li>The accounts cracked quickly used their own username as the password. This is the weakest password someone can choose.</li>
+      <li>Accounts cracked using RockYou, such as sys and klog, used a password that many people use across the internet.</li>
+      <li>Three separate tools, this custom agent, hashcat, and John the Ripper, all found the same results. This shows the findings are reliable and not caused by one tool alone.</li>
+      <li>MD5-crypt is an old hashing method. It can be computed quickly, which makes large-scale password guessing practical on normal hardware.</li>
+      <li>None of the accounts showed signs of a password policy. There was no minimum length, no complexity rule, and no block on common dictionary words.</li>
+      <li>Using the account's own username as its password usually means the default password was never changed. This is a common cause of real-world security breaches.</li>
+      <li>The root account resisted every attack. This shows that strong passwords were possible on this system, so the weak passwords on other accounts are a result of poor practice, not a limitation of the system.</li>
+      <li>Recommended fixes: use unique passwords that are not based on the username, turn on multi-factor authentication, lock accounts after repeated failed logins, move to a modern hashing method such as bcrypt, scrypt, or Argon2, and check new passwords against known breached password lists such as RockYou.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

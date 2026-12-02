@@ -1,0 +1,172 @@
+{
+  "cracking_results": [
+    {
+      "username": "root",
+      "hash": "$1$/avpfBJ1$x0z8w5UF9Iv./DR9E9Lid.",
+      "cracked": false,
+      "password": null,
+      "attempts": 14344395,
+      "elapsed_seconds": 6498.3953
+    },
+    {
+      "username": "sys",
+      "hash": "$1$fUX6BPOt$Miyc3UpOzQJqz4s5wFD9l0",
+      "cracked": true,
+      "password": "batman",
+      "attempts": 5218796,
+      "elapsed_seconds": 1888.9206
+    },
+    {
+      "username": "klog",
+      "hash": "$1$f2ZVMS4K$R9XkI.CmLdHhdUE3X9jqP0",
+      "cracked": true,
+      "password": "123456789",
+      "attempts": 3943259,
+      "elapsed_seconds": 2199.0108
+    },
+    {
+      "username": "msfadmin",
+      "hash": "$1$XN10Zj2c$Rt/zzCW3mLtUWA.ihZjA5/",
+      "cracked": true,
+      "password": "msfadmin",
+      "attempts": 3881110,
+      "elapsed_seconds": 1562.1027
+    },
+    {
+      "username": "postgres",
+      "hash": "$1$Rw35ik.x$MgQgZUuO5pAoUvfJhfcYe/",
+      "cracked": true,
+      "password": "postgres",
+      "attempts": 8717571,
+      "elapsed_seconds": 3141.317
+    },
+    {
+      "username": "user",
+      "hash": "$1$HESu9xrH$k.o3G93DGoXIiQKkPmUgZ0",
+      "cracked": true,
+      "password": "user",
+      "attempts": 13533828,
+      "elapsed_seconds": 4995.4549
+    },
+    {
+      "username": "service",
+      "hash": "$1$kR3ue7JZ$7GxELDupr5Ohp6cjZ3Bu//",
+      "cracked": true,
+      "password": "service",
+      "attempts": 6263700,
+      "elapsed_seconds": 16207.9182
+    }
+  ],
+  "cross_tool_verification": [
+    {
+      "username": "klog",
+      "agent": "123456789",
+      "hashcat": "123456789",
+      "john": "123456789",
+      "all_agree": true
+    },
+    {
+      "username": "user",
+      "agent": "user",
+      "hashcat": "user",
+      "john": "user",
+      "all_agree": true
+    },
+    {
+      "username": "msfadmin",
+      "agent": "msfadmin",
+      "hashcat": "msfadmin",
+      "john": "msfadmin",
+      "all_agree": true
+    },
+    {
+      "username": "postgres",
+      "agent": "postgres",
+      "hashcat": "postgres",
+      "john": "postgres",
+      "all_agree": true
+    },
+    {
+      "username": "sys",
+      "agent": "batman",
+      "hashcat": "batman",
+      "john": "batman",
+      "all_agree": true
+    },
+    {
+      "username": "service",
+      "agent": "service",
+      "hashcat": "service",
+      "john": "service",
+      "all_agree": true
+    }
+  ],
+  "forensic_analysis": [
+    {
+      "username": "sys",
+      "password": "batman",
+      "length": 6,
+      "composition": [
+        "lowercase"
+      ],
+      "reused_own_username": false,
+      "is_common_dictionary_word": true,
+      "predictable_substitution": false
+    },
+    {
+      "username": "klog",
+      "password": "123456789",
+      "length": 9,
+      "composition": [
+        "digit"
+      ],
+      "reused_own_username": false,
+      "is_common_dictionary_word": true,
+      "predictable_substitution": false
+    },
+    {
+      "username": "msfadmin",
+      "password": "msfadmin",
+      "length": 8,
+      "composition": [
+        "lowercase"
+      ],
+      "reused_own_username": true,
+      "is_common_dictionary_word": false,
+      "predictable_substitution": false
+    },
+    {
+      "username": "postgres",
+      "password": "postgres",
+      "length": 8,
+      "composition": [
+        "lowercase"
+      ],
+      "reused_own_username": true,
+      "is_common_dictionary_word": false,
+      "predictable_substitution": false
+    },
+    {
+      "username": "user",
+      "password": "user",
+      "length": 4,
+      "composition": [
+        "lowercase"
+      ],
+      "reused_own_username": true,
+      "is_common_dictionary_word": false,
+      "predictable_substitution": false
+    },
+    {
+      "username": "service",
+      "password": "service",
+      "length": 7,
+      "composition": [
+        "lowercase"
+      ],
+      "reused_own_username": true,
+      "is_common_dictionary_word": true,
+      "predictable_substitution": false
+    }
+  ]
+}

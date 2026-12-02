@@ -1,0 +1,11 @@
+data/rockyou.txt
+output/hc_input.txt
+output/hc_username_wordlist.txt
+output/john_input.txt
+output/john_wordlist_capped.txt
+output/john_wordlist*.txt
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/
