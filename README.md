@@ -1,4 +1,4 @@
-# brute-force
+# Brute-force & dictionary attack
 
 A self-built, staged password-cracking agent that recovers weak Unix
 MD5-crypt (`$1$`) passwords from Metasploitable2's `/etc/shadow`, then
